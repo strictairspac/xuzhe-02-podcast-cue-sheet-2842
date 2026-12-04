@@ -3,7 +3,7 @@ import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { createSnapshot } from './snapshots'
 import { validateFields } from './validation'
-import type { Item, Parameters, Role, State } from './types'
+import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
   let current: State = readState() ?? { items: structuredClone(seedRecords), runs: [], handoffs: [], role: 'operator' }
@@ -50,6 +50,11 @@ export function createWorkspace() {
       } catch {
         return '演算未完成，请检查当前输入和参数。'
       }
+    },
+    // 队列任务收尾出稿：同一 jobId 只允许生成一份章节稿，重试/恢复均复用已有快照。
+    publishRun(run: Snapshot) {
+      if (run.jobId && current.runs.some(existing => existing.jobId === run.jobId)) return ''
+      return commit({ ...current, runs: [run, ...current.runs] })
     },
     sign(runId: string, note: string) {
       if (current.role !== 'reviewer') return '请切换到复核员后签发。'

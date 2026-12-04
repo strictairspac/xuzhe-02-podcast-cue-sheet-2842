@@ -1,0 +1,42 @@
+/* 章节编排：排队方式与计算队列 */
+.priority-field { border: 1px solid var(--line); background: var(--bg); margin: 12px 0; padding: 10px 12px 12px; }
+.priority-field legend { font-weight: 600; font-size: 14px; padding: 0 6px; }
+.priority-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border: 1px solid transparent; cursor: pointer; border-radius: 2px; }
+.priority-option + .priority-option { border-top-color: var(--line); }
+.priority-option input { margin-top: 3px; flex: none; }
+.priority-option span { display: grid; gap: 2px; min-width: 0; }
+.priority-option strong { font-size: 14px; }
+.priority-option small { font-size: 12px; line-height: 1.5; }
+.priority-option.active { background: var(--panel-strong); border-color: var(--accent); }
+.priority-option.urgent.active { border-color: var(--warn); }
+.urgent-enqueue { border-color: var(--warn) !important; color: var(--warn) !important; }
+
+.queue-panel { margin-top: 20px; }
+.queue-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.queue-head h2 { margin-bottom: 6px; }
+.queue-hint { font-size: 13px; max-width: 88ch; margin-bottom: 0; }
+.queue-head .small-button { min-height: 32px; padding-inline: 12px !important; font-size: 12px !important; flex: none; }
+.job-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.job-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; border: 1px solid var(--line); background: var(--bg); padding: 14px 16px; }
+.job-card.is-selected { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.job-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.job-title-row strong { font-size: 15px; }
+.job-meta { font-size: 12px; line-height: 1.5; margin: 0 0 2px; color: var(--muted); overflow-wrap: anywhere; }
+.job-progress { height: 8px; background: color-mix(in oklch, var(--line), var(--panel) 55%); overflow: hidden; margin: 8px 0 5px; }
+.job-progress-fill { display: block; height: 100%; background: var(--accent); transition: width .18s ease; }
+.job-card[data-status=paused] .job-progress-fill,
+.job-card[data-status=ready] .job-progress-fill { background: var(--warn); }
+.job-card[data-status=cancelled] .job-progress-fill { background: var(--line); }
+.job-progress-text { font-size: 12px; color: var(--muted); }
+.job-note { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.job-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.job-actions .small-button { min-height: 32px !important; padding-inline: 12px !important; font-size: 12px !important; }
+.job-preview .job-progress { height: 10px; margin: 14px 0 4px; }
+.job-preview-count { font: 600 13px var(--code); margin: 10px 0 0; }
+
+@media (max-width: 720px) {
+  .queue-head { flex-direction: column; }
+  .job-card { grid-template-columns: minmax(0, 1fr); }
+  .job-actions { justify-content: stretch; }
+  .job-actions .app-button { flex: 1; }
+}
